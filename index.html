@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件伪装大师 - 图片伪装压缩包和视频</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/upload.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/enhanced.css">
+    <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部导航 -->
+        <header class="header">
+            <div class="logo">
+                <img src="assets/icons/logo.png" alt="文件伪装大师" class="logo-img">
+                <h1>文件伪装大师</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#upload" class="nav-link">上传</a>
+                <a href="#help" class="nav-link">帮助</a>
+            </nav>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+        <!-- 欢迎区域 -->
+        <section id="home" class="welcome-section particle-bg">
+            <div class="hero glass-card">
+                <h2 class="hero-title gradient-text">安全文件伪装</h2>
+                <p class="hero-subtitle">用图片伪装你的压缩包和视频文件，保护隐私，安全传输</p>
+                    <div class="features">
+                        <div class="feature-item">
+                            <img src="assets/icons/shield.png" alt="安全" class="feature-icon">
+                            <span>安全可靠</span>
+                        </div>
+                        <div class="feature-item">
+                            <img src="assets/icons/speed.png" alt="快速" class="feature-icon">
+                            <span>快速处理</span>
+                        </div>
+                        <div class="feature-item">
+                            <img src="assets/icons/format.png" alt="多格式" class="feature-icon">
+                            <span>支持所有格式</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 上传区域 -->
+            <section id="upload" class="upload-section">
+                <div class="upload-container glass-card">
+                    <h3 class="section-title gradient-text">文件伪装工具</h3>
+                    <div class="upload-area drag-zone" id="uploadArea">
+                        <div class="upload-content">
+                            <img src="assets/icons/upload.png" alt="上传" class="upload-icon">
+                            <p class="upload-text">拖拽文件到此处或点击选择文件</p>
+                            <p class="upload-hint">支持 JPG, PNG, GIF 等图片格式</p>
+                            <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <!-- 文件选择区域 -->
+                    <div class="file-selection">
+                        <h4>选择要伪装的文件类型：</h4>
+                        <div class="file-type-buttons">
+                        <button class="type-btn btn-3d magnetic-hover active" data-type="archive">
+                            <img src="assets/icons/archive.png" alt="压缩包">
+                            <span>压缩包文件</span>
+                        </button>
+                        <button class="type-btn btn-3d magnetic-hover" data-type="video">
+                            <img src="assets/icons/video.png" alt="视频">
+                            <span>视频文件</span>
+                        </button>
+                        </div>
+                    </div>
+
+                    <!-- 文件列表 -->
+                    <div class="file-list" id="fileList"></div>
+
+                    <!-- 处理按钮 -->
+                    <div class="action-buttons">
+                        <button class="btn btn-primary liquid-btn magnetic-hover" id="processBtn" disabled>
+                            <img src="assets/icons/process.png" alt="处理">
+                            开始伪装
+                        </button>
+                        <button class="btn btn-secondary btn-3d magnetic-hover" id="clearBtn">
+                            <img src="assets/icons/clear.png" alt="清空">
+                            清空列表
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 处理进度 -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-container glass-card">
+                    <h4>处理进度</h4>
+                    <div class="progress-bar progress-enhanced">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">准备中...</p>
+                </div>
+            </section>
+
+            <!-- 结果区域 -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="result-container glass-card">
+                    <h4 class="gradient-text">伪装完成</h4>
+                    <div class="result-files" id="resultFiles"></div>
+                    <div class="result-actions">
+                        <button class="btn btn-success liquid-btn magnetic-hover" id="downloadAllBtn">
+                            <img src="assets/icons/download.png" alt="下载">
+                            下载所有文件
+                        </button>
+                        <button class="btn btn-secondary btn-3d magnetic-hover" id="newProcessBtn">
+                            <img src="assets/icons/new.png" alt="新建">
+                            新建处理
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 帮助区域 -->
+            <section id="help" class="help-section">
+                <div class="help-container glass-card">
+                    <h3 class="gradient-text">使用说明</h3>
+                    <div class="help-content grid-responsive">
+                        <div class="help-item grid-item magnetic-hover">
+                            <h4>1. 上传图片文件</h4>
+                            <p>选择要用作伪装的图片文件（JPG、PNG、GIF等格式）</p>
+                        </div>
+                        <div class="help-item grid-item magnetic-hover">
+                            <h4>2. 选择伪装类型</h4>
+                            <p>选择要伪装成压缩包还是视频文件</p>
+                        </div>
+                        <div class="help-item grid-item magnetic-hover">
+                            <h4>3. 开始伪装</h4>
+                            <p>点击"开始伪装"按钮，系统将自动处理文件</p>
+                        </div>
+                        <div class="help-item grid-item magnetic-hover">
+                            <h4>4. 下载伪装文件</h4>
+                            <p>下载伪装后的文件，改回正确后缀名即可正常使用</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tips">
+                        <h4>重要提示：</h4>
+                        <ul>
+                            <li>伪装后的文件改回正确后缀名可以正常使用</li>
+                            <li>图片文件本身可以正常显示</li>
+                            <li>支持所有格式的压缩包和视频文件</li>
+                            <li>文件大小无限制</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2024 文件伪装大师 - 安全文件传输解决方案</p>
+        </footer>
+    </div>
+
+    <!-- 加载脚本 -->
+    <script src="js/utils.js"></script>
+    <script src="js/fileHandler.js"></script>
+    <script src="js/upload.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

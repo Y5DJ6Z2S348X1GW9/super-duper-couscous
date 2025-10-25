@@ -1,0 +1,540 @@
+/* 响应式设计样式文件 */
+
+/* 大屏幕 (1200px 及以上) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+    }
+    
+    .features {
+        gap: 3rem;
+    }
+    
+    .upload-container {
+        padding: 3rem;
+    }
+}
+
+/* 中等屏幕 (768px - 1199px) */
+@media (max-width: 1199px) and (min-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .features {
+        gap: 1.5rem;
+    }
+    
+    .upload-container {
+        padding: 2rem;
+    }
+}
+
+/* 小屏幕 (最大 767px) */
+@media (max-width: 767px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    /* 头部调整 */
+    .header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .nav {
+        gap: 1rem;
+    }
+    
+    .nav-link {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    /* 英雄区域调整 */
+    .hero {
+        padding: 2rem 1rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .features {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .feature-item {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    /* 上传区域调整 */
+    .upload-container {
+        padding: 1.5rem;
+        margin: 0 5px;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .upload-area {
+        padding: 2rem 1rem;
+    }
+    
+    .upload-text {
+        font-size: 1rem;
+    }
+    
+    .upload-hint {
+        font-size: 0.8rem;
+    }
+    
+    /* 文件类型按钮调整 */
+    .file-type-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .type-btn {
+        width: 100%;
+        max-width: 300px;
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+    
+    /* 文件列表调整 */
+    .file-list {
+        max-height: 300px;
+    }
+    
+    .file-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    .file-preview {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .file-info {
+        text-align: center;
+    }
+    
+    .file-name {
+        font-size: 0.9rem;
+        max-width: 150px;
+        margin: 0 auto 0.25rem;
+    }
+    
+    .file-size {
+        font-size: 0.8rem;
+    }
+    
+    /* 操作按钮调整 */
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .btn {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+        justify-content: center;
+    }
+    
+    /* 进度区域调整 */
+    .progress-container {
+        padding: 1.5rem;
+    }
+    
+    .progress-container h4 {
+        font-size: 1.2rem;
+    }
+    
+    /* 结果区域调整 */
+    .result-container {
+        padding: 1.5rem;
+    }
+    
+    .result-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .result-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    /* 帮助区域调整 */
+    .help-container {
+        padding: 1.5rem;
+    }
+    
+    .help-content {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .help-item {
+        padding: 1rem;
+    }
+    
+    .help-item h4 {
+        font-size: 1rem;
+    }
+    
+    .help-item p {
+        font-size: 0.9rem;
+    }
+    
+    .tips {
+        padding: 1rem;
+    }
+    
+    .tips h4 {
+        font-size: 1rem;
+    }
+    
+    .tips ul {
+        font-size: 0.9rem;
+        padding-left: 1rem;
+    }
+}
+
+/* 超小屏幕 (最大 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 5px;
+    }
+    
+    /* 头部进一步调整 */
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+    
+    .logo-img {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .nav {
+        gap: 0.5rem;
+    }
+    
+    .nav-link {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    /* 英雄区域进一步调整 */
+    .hero {
+        padding: 1.5rem 0.5rem;
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .feature-item {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .feature-icon {
+        width: 16px;
+        height: 16px;
+    }
+    
+    /* 上传区域进一步调整 */
+    .upload-container {
+        padding: 1rem;
+        margin: 0;
+    }
+    
+    .section-title {
+        font-size: 1.3rem;
+    }
+    
+    .upload-area {
+        padding: 1.5rem 0.5rem;
+    }
+    
+    .upload-icon {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .upload-text {
+        font-size: 0.9rem;
+    }
+    
+    .upload-hint {
+        font-size: 0.75rem;
+    }
+    
+    /* 文件类型按钮进一步调整 */
+    .type-btn {
+        padding: 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .type-btn img {
+        width: 20px;
+        height: 20px;
+    }
+    
+    /* 文件列表进一步调整 */
+    .file-list {
+        padding: 0.5rem;
+    }
+    
+    .file-item {
+        padding: 0.8rem;
+    }
+    
+    .file-preview {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .file-name {
+        font-size: 0.8rem;
+        max-width: 120px;
+    }
+    
+    .file-size {
+        font-size: 0.75rem;
+    }
+    
+    /* 按钮进一步调整 */
+    .btn {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .btn img {
+        width: 18px;
+        height: 18px;
+    }
+    
+    /* 帮助区域进一步调整 */
+    .help-container {
+        padding: 1rem;
+    }
+    
+    .help-item {
+        padding: 0.8rem;
+    }
+    
+    .help-item h4 {
+        font-size: 0.9rem;
+    }
+    
+    .help-item p {
+        font-size: 0.8rem;
+    }
+    
+    .tips {
+        padding: 0.8rem;
+    }
+    
+    .tips h4 {
+        font-size: 0.9rem;
+    }
+    
+    .tips ul {
+        font-size: 0.8rem;
+    }
+}
+
+/* 横屏模式调整 */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 1rem;
+    }
+    
+    .hero-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .features {
+        flex-direction: row;
+        gap: 1rem;
+        justify-content: center;
+    }
+    
+    .upload-container {
+        padding: 1rem;
+    }
+    
+    .upload-area {
+        padding: 1rem;
+    }
+}
+
+/* 高分辨率屏幕调整 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .logo-img,
+    .upload-icon,
+    .feature-icon,
+    .type-btn img,
+    .file-preview,
+    .btn img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .header,
+    .nav,
+    .action-buttons,
+    .result-actions,
+    .footer {
+        display: none;
+    }
+    
+    .container {
+        max-width: none;
+        padding: 0;
+    }
+    
+    .main-content {
+        padding: 0;
+    }
+    
+    .upload-container,
+    .result-container,
+    .help-container {
+        box-shadow: none;
+        border: 1px solid #000;
+        background: white;
+    }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+    }
+    
+    .header {
+        background: rgba(45, 55, 72, 0.95);
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .logo h1 {
+        color: #e2e8f0;
+    }
+    
+    .nav-link {
+        color: #e2e8f0;
+    }
+    
+    .nav-link:hover,
+    .nav-link.active {
+        color: #90cdf4;
+        background: rgba(144, 205, 244, 0.1);
+    }
+    
+    .hero,
+    .upload-container,
+    .progress-container,
+    .result-container,
+    .help-container {
+        background: rgba(45, 55, 72, 0.95);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .hero-title {
+        color: #e2e8f0;
+    }
+    
+    .hero-subtitle {
+        color: #a0aec0;
+    }
+    
+    .section-title {
+        color: #e2e8f0;
+    }
+    
+    .upload-text {
+        color: #e2e8f0;
+    }
+    
+    .upload-hint {
+        color: #a0aec0;
+    }
+}
+
+/* 可访问性增强 */
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up,
+    .animate-fade-in-down,
+    .animate-fade-in-left,
+    .animate-fade-in-right,
+    .animate-scale-in,
+    .animate-slide-in-up {
+        animation: none;
+    }
+    
+    .hover-lift:hover,
+    .hover-scale:hover {
+        transform: none;
+    }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+    .btn-primary {
+        border: 2px solid #000;
+    }
+    
+    .btn-secondary {
+        border: 2px solid #000;
+    }
+    
+    .file-item {
+        border: 2px solid #000;
+    }
+    
+    .upload-area {
+        border: 3px solid #000;
+    }
+}

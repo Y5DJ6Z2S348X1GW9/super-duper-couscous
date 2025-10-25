@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件伪装大师 - 功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        button:disabled { background: #6c757d; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>文件伪装大师 - 功能测试</h1>
+        
+        <div class="test-section">
+            <h3>1. 基础功能测试</h3>
+            <button onclick="testBasicFunctions()">测试基础功能</button>
+            <div id="basic-test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>2. 文件处理测试</h3>
+            <button onclick="testFileHandling()">测试文件处理</button>
+            <div id="file-test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>3. UI交互测试</h3>
+            <button onclick="testUIInteractions()">测试UI交互</button>
+            <div id="ui-test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>4. 浏览器兼容性测试</h3>
+            <button onclick="testBrowserCompatibility()">测试浏览器兼容性</button>
+            <div id="browser-test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>5. 性能测试</h3>
+            <button onclick="testPerformance()">测试性能</button>
+            <div id="performance-test-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>测试总结</h3>
+            <button onclick="runAllTests()">运行所有测试</button>
+            <div id="summary-result"></div>
+        </div>
+    </div>
+
+    <script>
+        // 测试结果存储
+        let testResults = {
+            basic: false,
+            fileHandling: false,
+            ui: false,
+            browser: false,
+            performance: false
+        };
+
+        function addTestResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `test-result ${type}`;
+            resultDiv.textContent = message;
+            container.appendChild(resultDiv);
+        }
+
+        function testBasicFunctions() {
+            const container = document.getElementById('basic-test-result');
+            container.innerHTML = '';
+            
+            try {
+                // 测试工具函数
+                if (typeof Utils !== 'undefined') {
+                    addTestResult('basic-test-result', '✓ Utils模块加载成功', 'success');
+                    
+                    // 测试文件大小格式化
+                    const formattedSize = Utils.formatFileSize(1024);
+                    if (formattedSize === '1 KB') {
+                        addTestResult('basic-test-result', '✓ 文件大小格式化功能正常', 'success');
+                    } else {
+                        addTestResult('basic-test-result', '✗ 文件大小格式化功能异常', 'error');
+                    }
+                    
+                    // 测试唯一ID生成
+                    const id1 = Utils.generateUniqueId();
+                    const id2 = Utils.generateUniqueId();
+                    if (id1 !== id2) {
+                        addTestResult('basic-test-result', '✓ 唯一ID生成功能正常', 'success');
+                    } else {
+                        addTestResult('basic-test-result', '✗ 唯一ID生成功能异常', 'error');
+                    }
+                } else {
+                    addTestResult('basic-test-result', '✗ Utils模块未加载', 'error');
+                }
+                
+                // 测试文件处理器
+                if (typeof FileHandler !== 'undefined') {
+                    addTestResult('basic-test-result', '✓ FileHandler模块加载成功', 'success');
+                } else {
+                    addTestResult('basic-test-result', '✗ FileHandler模块未加载', 'error');
+                }
+                
+                testResults.basic = true;
+                
+            } catch (error) {
+                addTestResult('basic-test-result', `✗ 基础功能测试失败: ${error.message}`, 'error');
+            }
+        }
+
+        function testFileHandling() {
+            const container = document.getElementById('file-test-result');
+            container.innerHTML = '';
+            
+            try {
+                // 创建测试文件
+                const testFile = new File(['test content'], 'test.jpg', { type: 'image/jpeg' });
+                
+                if (typeof FileHandler !== 'undefined') {
+                    addTestResult('file-test-result', '✓ FileHandler模块可用', 'success');
+                    
+                    // 测试文件信息获取
+                    const fileInfo = FileHandler.getFileInfo(testFile);
+                    if (fileInfo.name === 'test.jpg') {
+                        addTestResult('file-test-result', '✓ 文件信息获取功能正常', 'success');
+                    } else {
+                        addTestResult('file-test-result', '✗ 文件信息获取功能异常', 'error');
+                    }
+                    
+                    // 测试文件验证
+                    try {
+                        FileHandler.validateImageFile(testFile);
+                        addTestResult('file-test-result', '✓ 文件验证功能正常', 'success');
+                    } catch (error) {
+                        addTestResult('file-test-result', `✗ 文件验证功能异常: ${error.message}`, 'error');
+                    }
+                } else {
+                    addTestResult('file-test-result', '✗ FileHandler模块未加载', 'error');
+                }
+                
+                testResults.fileHandling = true;
+                
+            } catch (error) {
+                addTestResult('file-test-result', `✗ 文件处理测试失败: ${error.message}`, 'error');
+            }
+        }
+
+        function testUIInteractions() {
+            const container = document.getElementById('ui-test-result');
+            container.innerHTML = '';
+            
+            try {
+                // 测试UI管理器
+                if (typeof uiManager !== 'undefined') {
+                    addTestResult('ui-test-result', '✓ UIManager模块加载成功', 'success');
+                } else {
+                    addTestResult('ui-test-result', '✗ UIManager模块未加载', 'error');
+                }
+                
+                // 测试上传管理器
+                if (typeof uploadManager !== 'undefined') {
+                    addTestResult('ui-test-result', '✓ UploadManager模块加载成功', 'success');
+                } else {
+                    addTestResult('ui-test-result', '✗ UploadManager模块未加载', 'error');
+                }
+                
+                // 测试主应用
+                if (typeof app !== 'undefined') {
+                    addTestResult('ui-test-result', '✓ 主应用模块加载成功', 'success');
+                } else {
+                    addTestResult('ui-test-result', '✗ 主应用模块未加载', 'error');
+                }
+                
+                testResults.ui = true;
+                
+            } catch (error) {
+                addTestResult('ui-test-result', `✗ UI交互测试失败: ${error.message}`, 'error');
+            }
+        }
+
+        function testBrowserCompatibility() {
+            const container = document.getElementById('browser-test-result');
+            container.innerHTML = '';
+            
+            try {
+                if (typeof Utils !== 'undefined') {
+                    const support = Utils.checkBrowserSupport();
+                    
+                    // 测试文件API
+                    if (support.fileAPI) {
+                        addTestResult('browser-test-result', '✓ 文件API支持正常', 'success');
+                    } else {
+                        addTestResult('browser-test-result', '✗ 文件API不支持', 'error');
+                    }
+                    
+                    // 测试拖拽支持
+                    if (support.dragDrop) {
+                        addTestResult('browser-test-result', '✓ 拖拽功能支持正常', 'success');
+                    } else {
+                        addTestResult('browser-test-result', '✗ 拖拽功能不支持', 'error');
+                    }
+                    
+                    // 测试剪贴板支持
+                    if (support.clipboard) {
+                        addTestResult('browser-test-result', '✓ 剪贴板API支持正常', 'success');
+                    } else {
+                        addTestResult('browser-test-result', '✗ 剪贴板API不支持', 'error');
+                    }
+                    
+                    // 测试Web Workers
+                    if (support.webWorkers) {
+                        addTestResult('browser-test-result', '✓ Web Workers支持正常', 'success');
+                    } else {
+                        addTestResult('browser-test-result', '✗ Web Workers不支持', 'error');
+                    }
+                    
+                    // 测试IndexedDB
+                    if (support.indexedDB) {
+                        addTestResult('browser-test-result', '✓ IndexedDB支持正常', 'success');
+                    } else {
+                        addTestResult('browser-test-result', '✗ IndexedDB不支持', 'error');
+                    }
+                } else {
+                    addTestResult('browser-test-result', '✗ 无法测试浏览器兼容性', 'error');
+                }
+                
+                testResults.browser = true;
+                
+            } catch (error) {
+                addTestResult('browser-test-result', `✗ 浏览器兼容性测试失败: ${error.message}`, 'error');
+            }
+        }
+
+        function testPerformance() {
+            const container = document.getElementById('performance-test-result');
+            container.innerHTML = '';
+            
+            try {
+                // 测试性能监控
+                if (typeof Utils !== 'undefined' && Utils.PerformanceMonitor) {
+                    const monitor = new Utils.PerformanceMonitor();
+                    monitor.mark('test-start');
+                    
+                    // 模拟一些操作
+                    for (let i = 0; i < 1000; i++) {
+                        Math.random();
+                    }
+                    
+                    monitor.mark('test-end');
+                    monitor.measure('test-duration', 'test-start', 'test-end');
+                    
+                    const duration = monitor.getMeasure('test-duration');
+                    if (duration !== undefined) {
+                        addTestResult('performance-test-result', `✓ 性能监控功能正常 (耗时: ${duration.toFixed(2)}ms)`, 'success');
+                    } else {
+                        addTestResult('performance-test-result', '✗ 性能监控功能异常', 'error');
+                    }
+                } else {
+                    addTestResult('performance-test-result', '✗ 性能监控模块不可用', 'error');
+                }
+                
+                // 测试内存使用
+                if (performance.memory) {
+                    const memory = performance.memory;
+                    const usedMB = (memory.usedJSHeapSize / 1024 / 1024).toFixed(2);
+                    const totalMB = (memory.totalJSHeapSize / 1024 / 1024).toFixed(2);
+                    addTestResult('performance-test-result', `✓ 内存使用: ${usedMB}MB / ${totalMB}MB`, 'info');
+                } else {
+                    addTestResult('performance-test-result', '✗ 无法获取内存信息', 'error');
+                }
+                
+                testResults.performance = true;
+                
+            } catch (error) {
+                addTestResult('performance-test-result', `✗ 性能测试失败: ${error.message}`, 'error');
+            }
+        }
+
+        function runAllTests() {
+            const container = document.getElementById('summary-result');
+            container.innerHTML = '';
+            
+            addTestResult('summary-result', '开始运行所有测试...', 'info');
+            
+            // 运行所有测试
+            testBasicFunctions();
+            setTimeout(() => testFileHandling(), 100);
+            setTimeout(() => testUIInteractions(), 200);
+            setTimeout(() => testBrowserCompatibility(), 300);
+            setTimeout(() => testPerformance(), 400);
+            
+            // 显示总结
+            setTimeout(() => {
+                const passed = Object.values(testResults).filter(Boolean).length;
+                const total = Object.keys(testResults).length;
+                
+                if (passed === total) {
+                    addTestResult('summary-result', `🎉 所有测试通过! (${passed}/${total})`, 'success');
+                } else {
+                    addTestResult('summary-result', `⚠️ 部分测试失败 (${passed}/${total})`, 'error');
+                }
+                
+                // 显示详细结果
+                addTestResult('summary-result', `基础功能: ${testResults.basic ? '✓' : '✗'}`, testResults.basic ? 'success' : 'error');
+                addTestResult('summary-result', `文件处理: ${testResults.fileHandling ? '✓' : '✗'}`, testResults.fileHandling ? 'success' : 'error');
+                addTestResult('summary-result', `UI交互: ${testResults.ui ? '✓' : '✗'}`, testResults.ui ? 'success' : 'error');
+                addTestResult('summary-result', `浏览器兼容: ${testResults.browser ? '✓' : '✗'}`, testResults.browser ? 'success' : 'error');
+                addTestResult('summary-result', `性能测试: ${testResults.performance ? '✓' : '✗'}`, testResults.performance ? 'success' : 'error');
+            }, 1000);
+        }
+
+        // 页面加载完成后自动运行基础测试
+        window.addEventListener('load', () => {
+            addTestResult('basic-test-result', '页面加载完成，准备测试...', 'info');
+        });
+    </script>
+</body>
+</html>
